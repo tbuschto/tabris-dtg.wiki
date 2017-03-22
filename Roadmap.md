@@ -14,4 +14,6 @@ Long-Term:
 * One-Way data binding: Allow properties to be updated based on change events of other objects.
 * Conditional Resources: Allow resources to be defined based on platform, screensize, language, etc...
 * Watch Mode: Watch xml files and convert them on change. Avoid having dtg and typescript both watching in separate threads.
-
+* Tooling: Validation
+* tooling: Autocomplete
+* Tooling: Template
