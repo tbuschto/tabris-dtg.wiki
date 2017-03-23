@@ -1,5 +1,5 @@
 ## Resource Collections
-
+### Defining a Collection:
 ```xml
 <Resources xmlns="....">
 
@@ -33,6 +33,10 @@
   <Image name="hand" dip=">1px" src="./big-hand.png" />
   <string name="home" lang="de">Zuhause</string>
 
+  <Resources paltform="windows"> 
+    <string name="notPointless">A bunch of resources only set for windows</string>
+  </Resources> 
+
   <!-- combinations of conditions ---> 
   <Image name="foot" landcape-width=">400" platform="ios" src="./apple-foot.png" />
 
@@ -42,4 +46,54 @@
   <Resources lang="de" src="./tests/german.xml"/>
 
 <Resources>
+```
+Named as `resources.xml` they will automatically be picked up and be implicitly be valid for the current directory and all directories below. Resource collections with different names will only be picked up if explicitly merged into a resources.xml.
+
+###Referencing a resource
+
+`<TextView text="{hello}"/>`
+This is probably better reserved for module-internal databinding.
+
+`<TextView text="{{hello}}"/>`
+Good? 
+
+`<TextView text="{Resource hello}"/>`
+The XAML way to do it. May be as a long form?
+
+`<TextView text="{string hello}"/>`
+
+This could be confused with the definition of a string instead of a reference to one.
+
+### Implementation
+
+The output could look roughly like this:
+
+```ts
+import baseResource from '../resources.xml'; // or whatever the next higher resources.xml is
+
+const resources = Object.assign({}, baseResources, {
+  // all unconditional resources, including implicit merges. Duplicates have to be sorted out before rendering.
+  Font_default: '23px Arial',
+  Color_default: '#0000ee',
+  Image_icon: {src: "./icon.png", width: 500, height: 500},
+  string_hello: 'Hello World!',
+  number_twentyThree: 23,
+  boolean_notFalse: true,
+  string_outerText: 'merges during code generation so at max one resource file per directory exists'
+});
+
+if (device.platform === 'android') {
+  // all assignments for android. 
+}
+
+if (device.platform === 'windows') {
+  // all assignments for windows. 
+}
+
+if (device.platform === 'windows' && device.lang == 'de') {
+  // all assignments for this particular set of conditions
+}
+
+export default resources;
+
 ```
