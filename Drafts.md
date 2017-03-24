@@ -71,7 +71,7 @@ The output could look roughly like this:
 ```ts
 import baseResource from '../resources.xml'; // or whatever the next higher resources.xml is
 
-const resources = Object.assign({}, baseResources, {
+const resources = Object.assign({}, baseResources, { // or use prototypes?
   // all unconditional resources, including implicit merges. Duplicates have to be sorted out before rendering.
   Font_default: '23px Arial',
   Color_default: '#0000ee',
@@ -95,5 +95,17 @@ if (device.platform === 'windows' && device.lang == 'de') {
 }
 
 export default resources;
+
+```
+
+UI:
+```ts
+import * as resources from './resources.xml.ts'; //or whatever the nearest resources.xml is
+
+//...
+
+new TextView{
+  text: resources.string_default
+});
 
 ```
