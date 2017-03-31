@@ -70,7 +70,7 @@ The XAML way to do it. May be as a long form?
 
 `<TextView text="{string hello}"/>`
 
-This could be confused with the definition of a string instead of a reference to one.
+This could be confused with the definition of a string instead of a reference to one. But less ambiguous for union types!
 
 ### Implementation
 
