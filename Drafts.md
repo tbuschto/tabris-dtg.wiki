@@ -17,6 +17,11 @@
   <number name="twentyFour" value="24"/>
   <boolean name="notTrue" value="false">
 
+  <Style name="myStyle"> 
+    <Color property="background" red="255" green="0" blue="23" alpha="0.2">
+    <Color property="textColor" red="255" green="0" blue="23" alpha="0.2">
+  </Style>
+
   <!-- Merging resources -->
 
   <Resources> 
@@ -71,6 +76,8 @@ The XAML way to do it. May be as a long form?
 `<TextView text="{string hello}"/>`
 
 This could be confused with the definition of a string instead of a reference to one. But less ambiguous for union types!
+
+`<TextView x:style="{Style myStyle}"/>`
 
 ### Implementation
 
