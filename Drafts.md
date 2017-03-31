@@ -47,15 +47,23 @@
 
 <Resources>
 ```
+Inline:
+```xml
+<Composite x:xmlns="...">
+  <x:Resources>
+  </x:Resources>
+</Composite>
+
+```
 Named as `resources.xml` they will automatically be picked up and be implicitly be valid for the current directory and all directories below. Resource collections with different names will only be picked up if explicitly merged into a resources.xml.
 
-###Referencing a resource
+### Referencing a resource
 
 `<TextView text="{hello}"/>`
-This is probably better reserved for module-internal databinding.
+This is probably better reserved for databinding.
 
 `<TextView text="{{hello}}"/>`
-Good? 
+Good? May also be a shorthand for certain databinding scenarios.
 
 `<TextView text="{Resource hello}"/>`
 The XAML way to do it. May be as a long form?
@@ -71,7 +79,7 @@ The output could look roughly like this:
 ```ts
 import baseResource from '../resources.xml'; // or whatever the next higher resources.xml is
 
-const resources = Object.assign({}, baseResources, { // or use prototypes?
+const resources = Object.assign({}, baseResources, { // better use prototypes (more flexible)
   // all unconditional resources, including implicit merges. Duplicates have to be sorted out before rendering.
   Font_default: '23px Arial',
   Color_default: '#0000ee',
@@ -107,5 +115,20 @@ import * as resources from './resources.xml.ts'; //or whatever the nearest resou
 new TextView{
   text: resources.string_default
 });
+
+```
+
+Inline:
+```ts
+import * as tabris from 'tabris';
+import baseResource from '../resources.xml';
+
+const resources = {...};
+
+export default class extends Composite {
+ ...
+}
+
+export resources;
 
 ```
